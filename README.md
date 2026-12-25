@@ -1,14 +1,12 @@
-<h1 align="center" >📅 Gerenciador de Eventos 📅</h1>
+<h1 align="center">📅 Gerenciador de Eventos 📅</h1>
 
-<!-- <img src="preview.png" alt="Imagem do projeto" style="border: 1px solid #ccc; display: inline-block;" /> -->
 <div style="border: 1px solid #ccc; display: inline-block;">
   <img src="preview.png" alt="Imagem do projeto" width="100%">
 </div>
 
 ## ℹ️ Sobre
-Este projeto é uma **aplicação web desenvolvida em React** para **criação e gerenciamento de eventos**.  
-O objetivo foi construir uma solução prática para organização de compromissos e datas importantes, ao mesmo tempo em que foram aplicados conceitos avançados do **ecossistema React**, incluindo arquitetura por features, Context API, hooks personalizados e otimizações de performance.
-
+Este projeto é uma **aplicação web desenvolvida em React e TypeScript** para **criação e gerenciamento de eventos, prazos e categorias**.  
+O objetivo é oferecer uma solução prática e acessível para organização de compromissos e datas importantes, aplicando padrões modernos do **ecossistema React**, incluindo arquitetura por features, Context API, hooks personalizados, validação com schema e testes automatizados.
 
 #### 📍 Acesse o link: https://gerenciador-eventos-swart.vercel.app/
 
@@ -16,60 +14,58 @@ O objetivo foi construir uma solução prática para organização de compromiss
 
 ## 📋 Funcionalidades
 
-- **Criação de eventos:** o usuário pode cadastrar novos eventos informando:
-
+### Eventos
+- **Criação e edição de eventos via modal** informando:
   - Nome
-  - Data de expiração
+  - Data do evento (aceita data de hoje ou futura; ao editar um evento expirado, permite manter a data original)
   - Categoria (opcional)
-  - Descrição (opcional)
-
-- **Listagem de eventos:**
-
-  - Visualização em **cards**
-  - Visualização em **lista**
-  - Persistência de exibição via LocalStorage
-
-- **Edição de eventos:** eventos cadastrados podem ser editados por meio de modal.
-
-- **Exclusão de eventos:** remoção de eventos já cadastrados.
-
-- **Visualização inteligente de tempo por evento:**
-  - Exibição de tempo restante em **dias, semanas ou meses**
-  - Alternância dinâmica da unidade de tempo por card
-  - **Barra de progresso visual** baseada no tempo decorrido
-  - **Cores dinâmicas** na barra conforme o nível de urgência (verde, amarelo, vermelho)
-
-
-- **Gerenciamento de categorias:**
-
-  - Criação de categorias
-  - Listagem de categorias
-  - Edição de categorias
-  - Remoção de categorias
-  - Associação de categorias aos eventos
-
-- **Cálculo automático de tempo:**
-
-  - Dias restantes até o evento
-  - Dias decorridos desde a criação
-  - Barra de progresso por evento
-
+  - Descrição com **contador de caracteres** (`0/150`, opcional)
+- **Visualização flexível:**
+  - Alternância entre **Cards** e **Lista** (*segmented control* com ícones)
+  - Persistência do modo de exibição via `localStorage`
+- **Resumo rápido (KPIs clicáveis):**
+  - Contadores de **Total**, **Ativos**, **Próx. 7 dias** e **Expirados** que também funcionam como atalho de filtro
+- **Busca e filtros:**
+  - Busca em tempo real por **nome ou descrição**
+  - Filtro por **categoria** (chips coloridos + opção *"Sem categoria"*) e por **status**
+  - Botão para **limpar filtros** e *empty states* dedicados
 - **Ordenação de eventos:**
   - Sem ordenação
   - Menor prazo primeiro
   - Maior prazo primeiro
   - Nome (A → Z)
   - Nome (Z → A)
+- **Visualização inteligente de tempo:**
+  - Exibição amigável para **"Hoje!"**, **"Amanhã"** e **"Ontem"**
+  - Alternância entre **dias, semanas ou meses** (com cálculo de meses via `date-fns`)
+  - **Persistência da unidade escolhida por evento** no `localStorage`
+  - **Barra de progresso acessível** (`role="progressbar"`) cross-browser com cores por nível de urgência (verde, âmbar e vermelho)
+- **Exclusão segura com "Desfazer":**
+  - Notificação **Toast** com botão **Desfazer** ao remover um evento
+
+### Categorias
+- **CRUD completo** de categorias (criação, listagem, edição e exclusão)
+- **Paleta de cores sugeridas** + seletor de cor personalizada
+- **Pré-visualização ao vivo** da badge durante a criação/edição
+- **Contraste automático** (texto escuro ou claro calculado pela luminância WCAG da cor)
+- **Contador de eventos vinculados** em cada card
+- Limpeza automática do `categoryId` nos eventos ao excluir uma categoria, com suporte a **Desfazer** (restaurando também o vínculo com os eventos)
+
+### Experiência e Utilitários
+- **Tema Claro / Escuro (Dark Mode)** persistido no `localStorage` e respeitando a preferência inicial do sistema
+- **Backup de dados:** exportação e importação de eventos e categorias em **JSON**
+- **Persistência segura:** leitura protegida com `try/catch` no `localStorage`
 
 ---
 
 ## 🛠️ Requisitos Técnicos
 
-- **Validação robusta de formulários com schema**
-- **Responsividade:** layout adaptado para diferentes tamanhos de tela.
-- **Cálculo dinâmico de datas:** lógica isolada em funções utilitárias.
-- **Estado global:** gerenciamento centralizado via Context API.
-- **Persistência de dados:** LocalStorage, permitindo operações CRUD persistentes.
+- **Validação robusta de formulários com schema (`React Hook Form` + `Zod`)**
+- **Responsividade:** layout adaptado para desktop, tablet e mobile
+- **Acessibilidade:** modais com `role="dialog"`, `aria-modal="true"`, `aria-labelledby` e fechamento por tecla `Escape`; menus e controles com atributos ARIA
+- **Cálculo dinâmico de datas e contraste:** lógica pura isolada em `src/utils/`
+- **Estado global:** gerenciamento centralizado via Context API com `useCallback` e `useMemo`
+- **Ícones centralizados:** SVGs reutilizáveis via componente `<Icon />`
 
 ---
 
@@ -79,106 +75,92 @@ O objetivo foi construir uma solução prática para organização de compromiss
   Organização do código por domínio (`events` e `categories`), facilitando manutenção e escalabilidade.
 
 - **Componentização reutilizável:**  
-  Componentes compartilhados centralizados em `shared/components`  
-  (Button, Input, Modal, Select, ItemMenu, etc.)
+  Componentes compartilhados centralizados em `src/shared/components`  
+  (`Button`, `Input`, `CreateModal`, `Select`, `ItemMenu`, `SectionHeader`, `Icon`, etc.)
 
 - **Separação de responsabilidades:**
-
   - Lógica de negócio isolada em **hooks personalizados**
   - Estado global encapsulado em **Context Providers**
-  - Funções puras em **utils**
+  - Funções puras em **`src/utils/`**
 
 - **Composição de componentes:**  
-  Uso de um componente base/inteligente (`EventBase`) para alternar dinamicamente entre:
+  Uso do componente `EventBase` para alternar dinamicamente entre `EventCard` e `EventRow`.
 
-  - `EventCard`
-  - `EventRow`
-
-- **CSS Modules:**  
-  Estilos escopados por componente, evitando conflitos globais.
+- **CSS Modules + Design Tokens:**  
+  Estilos escopados por componente utilizando variáveis semânticas globais para temas claro e escuro.
 
 ---
 
 ## ⚛️ Hooks e Recursos do React
 
 ### Hooks nativos
-
 - `useState` — gerenciamento de estado local
-- `useEffect` — efeitos colaterais e sincronização
-- `useMemo` — otimização de valores computados (ex: ordenação)
-- `useCallback` — memoização de funções
+- `useEffect` — efeitos colaterais e sincronização com `localStorage` / DOM
+- `useMemo` — otimização de listas filtradas, ordenação e métricas
+- `useCallback` — memoização de ações nos providers e modais
 - `useContext` — estado global compartilhado
+- `useRef` — controle de foco/clique externo e input de importação
+- `useId` — IDs acessíveis para modais
 
 ### Hooks personalizados
-
-- `useEvents` — gerenciamento completo de eventos (CRUD, regras de negócio)
-- `useCategories` — controle e manipulação de categorias
+- `useEvents` — CRUD, restauração (*undo*), limpeza de categoria e substituição (importação)
+- `useCategories` — CRUD, busca por ID, restauração e substituição
+- `useSorter` — lógica e opções de ordenação de eventos
 - `useModal` — controle reutilizável de modais
-
----
-
-### 🧾 Validação de Formulários
-- **`React Hook Form`** para gerenciamento performático e otimizado de formulários
-- **`Zod`** para validação declarativa e segura baseada em schema
-- **Benefícios:**
-
-  - Validação tipada e centralizada
-  - Mensagens de erro controladas
-  - Melhor performance (menos re-renderizações)
-  - Código mais previsível e escalável
+- `useTheme` — alternância e persistência do tema claro/escuro
+- `useToast` — disparo de notificações com suporte a ações
 
 ---
 
 ## 🌐 Gerenciamento de Estado Global
 
 - **Context API** utilizada para:
-  - Compartilhamento de eventos
-  - Compartilhamento de categorias
-- Redução de **prop drilling** através de providers bem definidos
-- Uso consciente de props quando o escopo é local e controlado
+  - `EventProvider` — gerenciamento de eventos
+  - `CategoryProvider` — gerenciamento de categorias
+  - `ThemeProvider` — controle do tema claro/escuro
+  - `ToastProvider` — fila de notificações com auto-dismiss e botão de ação
 
 ---
 
 ## 🧭 Roteamento e Navegação
 
-- **React Router DOM** para controle de rotas da aplicação
-- Uso de:
-  - `useSearchParams` para passagem e captura de id via URL, possibilitando a edição correta de evento
-- Separação clara entre **páginas** e **componentes**
+- **React Router** para controle de rotas da aplicação (`/` e `/categories`)
+- Uso de `useSearchParams` para edição de eventos e categorias via URL
+- `lazy` e `Suspense` para carregamento sob demanda da página de categorias
 
 ---
 
 ## 🧪 Testes Automatizados
 
-O projeto conta com uma cobertura completa de **testes unitários e de integração** utilizando **Vitest** e **React Testing Library**, garantindo integridade das regras de negócio, validações de formulário e persistência do estado global.
+O projeto conta com **testes unitários e de integração** utilizando **Vitest** e **React Testing Library**.
 
 ### 🎯 O que é testado:
 
-- **Funções Utilitárias (`date.test.ts`):**
-  - Cálculo de dias restantes para datas futuras, presentes e passadas.
-  - Regras para anos bissextos e viradas de ano.
-  - Tratamento de entradas e datas inválidas.
-  - Cálculo da porcentagem de progresso do evento com base no ciclo de vida.
+- **Funções de Data (`src/utils/date.test.ts`):**
+  - Cálculo de dias restantes para datas futuras, presentes e passadas
+  - Anos bissextos, viradas de ano e entradas inválidas
+  - Cálculo da porcentagem restante de progresso
+  - Formatação de duração (`Hoje!`, `Amanhã`, `Ontem`, semanas, meses e dias passados)
 
-- **Validação de Schemas Zod (`eventSchema.test.ts`):**
-  - Validação de payload completo de evento e dados de formulário.
-  - Rejeição e tratamento de falhas para datas expiradas ou passadas.
+- **Funções de Cor (`src/utils/color.test.ts`):**
+  - Cálculo de contraste automático (`#111827` vs `#ffffff`) para cores claras, escuras, hex de 3 dígitos e fallback para formatos inválidos
 
-- **Gerenciamento de Eventos (`EventProvider.test.tsx`):**
-  - Inicialização com dados padrão e sincronização com `localStorage`.
-  - Operações completas de **CRUD** de eventos via hook `useEvents`.
-  - Persistência contínua do estado no armazenamento local.
+- **Validação de Schemas Zod (`src/features/events/schemas/eventSchema.test.ts`):**
+  - Validação de payload completo e dados do formulário
+  - Aceitação da data de hoje e rejeição de datas passadas na criação
+  - Permissão para manter a data original ao editar um evento expirado (`createEventFormSchema`)
 
-- **Gerenciamento de Categorias (`CategoryProvider.test.tsx`):**
-  - Inicialização e busca individual por ID via `getCategory`.
-  - Operações completas de **CRUD** de categorias (criação, edição e exclusão) via `useCategories`.
-  - Persistência e restauração do estado de categorias no `localStorage`.
+- **Gerenciamento de Eventos (`src/providers/EventProvider.test.tsx`):**
+  - Inicialização com dados padrão e sincronização com `localStorage`
+  - Operações completas de **CRUD** via `useEvents`
+
+- **Gerenciamento de Categorias (`src/providers/CategoryProvider.test.tsx`):**
+  - Inicialização, busca por ID via `getCategory` e persistência no `localStorage`
+  - Operações completas de **CRUD** via `useCategories`
 
 ---
 
 ## 📁 Estrutura de Pastas
-
-A aplicação segue uma organização pensada para projetos escaláveis:
 
 ```text
 src
@@ -186,25 +168,39 @@ src
  ┃ ┣ categories
  ┃ ┗ events
  ┣ hooks
- ┣ providers
- ┣ shared
- ┃ ┣ components
- ┃ ┗ layout
+ ┃ ┣ useCategories.ts
+ ┃ ┣ useEvents.ts
+ ┃ ┣ useModal.ts
+ ┃ ┣ useSorter.ts
+ ┃ ┣ useTheme.ts
+ ┃ ┗ useToast.ts
+ ┣ icons
+ ┃ ┗ icons.tsx
  ┣ pages
  ┃ ┣ Categories
  ┃ ┗ Events
- ┣ utils
- ┃ ┣ color.ts
- ┃ ┗ date.ts
+ ┣ providers
+ ┃ ┣ CategoryProvider.tsx
+ ┃ ┣ EventProvider.tsx
+ ┃ ┣ ThemeProvider.tsx
+ ┃ ┗ ToastProvider.tsx
+ ┣ shared
+ ┃ ┣ components
+ ┃ ┗ layout
+ ┣ test
+ ┃ ┗ setup.ts
+ ┗ utils
+   ┣ color.ts
+   ┗ date.ts
 ```
 
 ## 🚀 Tecnologias Utilizadas
-- **React** (Hooks, Context API)
+- **React 19** (Hooks, Context API, `lazy`/`Suspense`)
+- **TypeScript**
 - **React Hook Form**
 - **Zod**
-- **React Router DOM**
-- **TypeScript**
-- **CSS Modules**
+- **React Router**
+- **CSS Modules + CSS Variables**
 - **date-fns**
 - **Vitest / Testing Library**
 - **Vite**
@@ -214,5 +210,5 @@ src
 
 ## 📄 Licença
 
-Este projeto está sob a licença **MIT**.
+Este projeto está sob a licença **MIT**.  
 Consulte o arquivo `LICENSE` para mais informações.
