@@ -9,7 +9,7 @@ type SectionHeaderProps = {
 export function SectionHeader({ title, children }: SectionHeaderProps) {
 	return (
 		<header className={styles.header}>
-			<h1>{title}</h1>
+			<h1 className={styles.title}>{title}</h1>
 
 			<div className={styles.container_buttons}>{children}</div>
 		</header>

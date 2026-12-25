@@ -1,10 +1,16 @@
 import styles from "./Button.module.css";
 
-type ButtonProps = React.ComponentProps<"button">;
+type ButtonVariant = "default" | "primary" | "secondary" | "danger";
 
-export function Button({ children, ...props }: ButtonProps) {
+type ButtonProps = {
+	variant?: ButtonVariant;
+} & React.ComponentProps<"button">;
+
+export function Button({ children, variant = "default", className = "", ...props }: ButtonProps) {
+	const variantClass = variant !== "default" ? styles[variant] : "";
+
 	return (
-		<button className={styles.button} type="button" {...props}>
+		<button className={`${styles.button} ${variantClass} ${className}`.trim()} type="button" {...props}>
 			{children}
 		</button>
 	);

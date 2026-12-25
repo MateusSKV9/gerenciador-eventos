@@ -1,29 +1,23 @@
 .list {
 	position: absolute;
-	right: -24px;
-	z-index: 12;
+	right: 0;
+	z-index: 15;
 	top: 38px;
+	min-width: 140px;
 
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	gap: 4px;
 
-	background-color: var(--secondary);
-	border: 1px solid var(--box-shadow);
-	padding: 8px;
-	border-radius: 4px;
-	box-shadow: 0px 3px 3px 1px var(--box-shadow);
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-color);
+	padding: 6px;
+	border-radius: 10px;
+	box-shadow: 0 10px 25px var(--box-shadow);
 }
 
 .expired {
-	background-color: var(--black);
-	color: var(--white);
-}
-
-.expired .button {
-	background-color: var(--black);
-	color: var(--white);
-	border: 1px solid rgba(255, 255, 255, 0.5);
+	border-color: var(--border-strong);
 }
 
 .item {
@@ -31,22 +25,30 @@
 }
 
 .button {
-	border-radius: 4px;
+	border-radius: 6px;
 	width: 100%;
-	padding: 6px 8px;
-	border: 1px solid var(--box-shadow);
-	font-size: 1rem;
+	padding: 8px 10px;
+	border: none;
+	font-size: 0.9rem;
+	font-weight: 500;
 	cursor: pointer;
-	transition: all 0.15s ease;
-	background-color: (--secondary);
-	color: var(--black);
+	transition: background-color 0.15s ease, color 0.15s ease;
+	background-color: transparent;
+	color: var(--text-primary);
 
 	display: flex;
 	align-items: center;
-	gap: 4px;
+	gap: 8px;
 
 	&:hover {
-		background-color: var(--black);
-		color: var(--highlight);
+		background-color: var(--bg-control);
+	}
+}
+
+.delete {
+	color: var(--danger);
+
+	&:hover {
+		background-color: var(--danger-soft);
 	}
 }

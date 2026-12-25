@@ -11,11 +11,16 @@ export function Input({ label, error, ref, ...props }: InputProps) {
 			<label className={styles.label} htmlFor={props.id}>
 				{label}
 			</label>
-			<input ref={ref} className={styles.input} {...props} />
+			<input
+				ref={ref}
+				className={`${styles.input} ${error ? styles.input_error : ""}`.trim()}
+				aria-invalid={Boolean(error)}
+				{...props}
+			/>
 
 			{error && (
-				<span>
-					<span className={styles.error}>*</span> {error}
+				<span className={styles.error_text} role="alert">
+					{error}
 				</span>
 			)}
 		</div>

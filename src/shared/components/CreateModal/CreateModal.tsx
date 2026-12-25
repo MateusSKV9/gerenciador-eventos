@@ -1,49 +1,64 @@
 import { createPortal } from "react-dom";
-import { useSearchParams } from "react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useId, type ReactNode } from "react";
+import { Icon } from "@/shared/components/Icon/Icon";
 import styles from "./CreateModal.module.css";
 
 type CreateModalProps = {
+	title: string;
 	close: () => void;
 	children: ReactNode;
 };
 
-export function CreateModal({ close, children }: CreateModalProps) {
-	const [searchParams, setSearchParams] = useSearchParams();
-	const id = searchParams.get("event")?.toLowerCase();
+export function CreateModal({ title, close, children }: CreateModalProps) {
+	const titleId = useId();
 
 	useEffect(() => {
+		const previousOverflow = document.body.style.overflow;
 		document.body.style.overflow = "hidden";
 
-		return () => {
-			document.body.style.overflow = "auto";
+		const handleKeyDown = (e: KeyboardEvent) => {
+			if (e.key === "Escape") {
+				close();
+			}
 		};
-	}, []);
 
-	const handleClose = () => {
-		close();
-		setSearchParams({});
-	};
+		document.addEventListener("keydown", handleKeyDown);
+		return () => {
+			document.body.style.overflow = previousOverflow;
+			document.removeEventListener("keydown", handleKeyDown);
+		};
+	}, [close]);
+
+	const modalRoot = document.getElementById("modal-root") ?? document.body;
 
 	return createPortal(
-		<div onClick={handleClose} className={styles.overlay}>
-			<div onClick={(e) => e.stopPropagation()} className={styles.modal}>
+		<div onClick={close} className={styles.overlay}>
+			<div
+				onClick={(e) => e.stopPropagation()}
+				className={styles.modal}
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby={titleId}
+			>
 				<header className={styles.header}>
-					<h2> {id ? "Editando Evento" : "Criando Evento"}</h2>
+					<h2 id={titleId} className={styles.title}>
+						{title}
+					</h2>
 
-					<button className={styles.close_button} onClick={handleClose} type="button" title="Fechar">
-						<svg className={styles.close_icon} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-							<path
-								fill="currentColor"
-								d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"
-							/>
-						</svg>
+					<button
+						className={styles.close_button}
+						onClick={close}
+						type="button"
+						aria-label="Fechar modal"
+						title="Fechar"
+					>
+						<Icon variant="close" width={18} height={18} />
 					</button>
 				</header>
 
 				<div className={styles.body}>{children}</div>
 			</div>
 		</div>,
-		document.getElementById("modal-root")!
+		modalRoot
 	);
 }

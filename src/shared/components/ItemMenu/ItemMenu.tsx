@@ -9,16 +9,17 @@ type ItemMenuProps = {
 
 export function ItemMenu({ eventExpired, onDelete, onEdit, ref }: ItemMenuProps) {
 	return (
-		<ul ref={ref} className={`${styles.list} ${eventExpired && styles.expired}`}>
-			<li className={styles.item}>
-				<button onClick={onEdit} className={styles.button} type="button">
-					<Icon variant="edit" width={24} /> Editar
+		<ul ref={ref} role="menu" className={`${styles.list} ${eventExpired ? styles.expired : ""}`.trim()}>
+			<li className={styles.item} role="none">
+				<button onClick={onEdit} className={styles.button} type="button" role="menuitem">
+					<Icon variant="edit" width={16} height={16} />
+					<span>Editar</span>
 				</button>
 			</li>
-			<li className={styles.item}>
-				<button onClick={onDelete} className={styles.button} type="button">
-					<Icon variant="remove" width={24} />
-					Apagar
+			<li className={styles.item} role="none">
+				<button onClick={onDelete} className={`${styles.button} ${styles.delete}`} type="button" role="menuitem">
+					<Icon variant="remove" width={16} height={16} />
+					<span>Apagar</span>
 				</button>
 			</li>
 		</ul>
