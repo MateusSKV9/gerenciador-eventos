@@ -7,6 +7,8 @@ type CategoryContextType = {
 	createCategory: (category: CategoryType) => void;
 	updateCategory: (id: string, updatedCategory: CategoryData) => void;
 	deleteCategory: (id: string) => void;
+	restoreCategory: (category: CategoryType) => void;
+	replaceCategories: (categories: CategoryType[]) => void;
 };
 
 export const CategoryContext = createContext<CategoryContextType | null>(null);

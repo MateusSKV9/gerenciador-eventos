@@ -3,10 +3,13 @@ import type { EventData, EventType } from "@/features/events/schemas/eventSchema
 
 type EventContextType = {
 	events: EventType[];
-	createEvent: (data: EventData) => void;
+	createEvent: (data: EventData) => EventType;
 	getEvent: (id: string) => EventType | undefined;
 	updateEvent: (id: string, updatedEvent: EventData) => void;
 	deleteEvent: (id: string) => void;
+	restoreEvent: (event: EventType) => void;
+	clearCategoryFromEvents: (categoryId: string) => void;
+	replaceEvents: (events: EventType[]) => void;
 };
 
 export const EventContext = createContext<EventContextType | null>(null);
