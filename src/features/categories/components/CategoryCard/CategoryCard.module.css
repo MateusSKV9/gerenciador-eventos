@@ -1,17 +1,20 @@
 .card {
-	background-color: var(--secondary);
-	padding: 16px;
-	border-radius: 4px;
-	box-shadow: 0px 3px 3px var(--box-shadow);
-	border: 1px solid rgba(0, 0, 0, 0.12);
+	background-color: var(--bg-surface);
+	padding: 20px;
+	border-radius: 14px;
+	box-shadow: var(--card-shadow);
+	border: 1px solid var(--border-color);
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	justify-content: space-between;
+	gap: 16px;
 
-	transition: all 0.25s ease;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
 	&:hover {
-		transform: translateY(-4px);
+		transform: translateY(-3px);
+		box-shadow: var(--card-shadow-hover);
+		border-color: var(--border-strong);
 	}
 }
 
@@ -19,39 +22,88 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-start;
-	gap: 8px;
+	gap: 10px;
 	position: relative;
 }
 
-.name {
-	word-break: break-all;
-	width: 90%;
+.title_group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+
+.badge_preview {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 14px;
+	border-radius: 999px;
+	font-size: 0.95rem;
+	font-weight: 700;
+	width: max-content;
+	max-width: 100%;
+	overflow-wrap: break-word;
+}
+
+.count {
+	font-size: 0.85rem;
+	color: var(--text-secondary);
 }
 
 .button_menu {
-	border: none;
-	background-color: inherit;
-	border-radius: 4px;
-	overflow: hidden;
-	display: flex;
+	border: 1px solid transparent;
+	background-color: transparent;
+	color: var(--text-secondary);
+	border-radius: 8px;
+	width: 34px;
+	height: 34px;
+	display: inline-flex;
 	justify-content: center;
 	align-items: center;
-}
-
-.icon_menu {
-	width: 35px;
-	transition: all 0.15s ease;
 	cursor: pointer;
+	flex-shrink: 0;
+	transition: background-color 0.15s ease, color 0.15s ease;
 
 	&:hover {
-		background-color: var(--black);
-		color: var(--highlight);
+		background-color: var(--bg-control);
+		color: var(--text-primary);
 	}
 }
 
+.active {
+	background-color: var(--bg-control);
+	color: var(--text-primary);
+	border-color: var(--border-color);
+}
+
+.color_footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 12px;
+	border-top: 1px solid var(--border-color);
+}
+
+.color_label {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--text-secondary);
+}
+
+.color_info {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
 .box_color {
-	width: 100%;
-	height: 100%;
-	border-radius: 4px;
-	background-color: rgb(255, 67, 67);
+	width: 22px;
+	height: 22px;
+	border-radius: 6px;
+	border: 1px solid var(--border-color);
+}
+
+.hex_code {
+	font-size: 0.85rem;
+	color: var(--text-primary);
 }

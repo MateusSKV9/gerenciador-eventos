@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { CategoryForm } from "@/features/categories/components/CategoryForm/CategoryForm";
 import { useCategories } from "@/hooks";
 import { CreateModal } from "@/shared";
@@ -13,17 +14,17 @@ export function CreateCategoryModal({ closeModal }: CreateCategoryModalProps) {
 	const id = searchParams.get("category");
 	const categoryData = id ? getCategory(id) : undefined;
 
-	const handleClose = () => {
+	const handleClose = useCallback(() => {
 		closeModal();
-		setSearchParams({});
-	};
+		if (id) setSearchParams({});
+	}, [closeModal, id, setSearchParams]);
 
 	return (
-		<CreateModal close={closeModal}>
+		<CreateModal title={categoryData ? "Editando Categoria" : "Nova Categoria"} close={handleClose}>
 			<CategoryForm
 				key={id || "new"}
 				categoryData={categoryData}
-				textSubmitButton={`${id ? "Salvar" : "Criar"}`}
+				textSubmitButton={categoryData ? "Salvar alterações" : "Criar categoria"}
 				closeModal={handleClose}
 			/>
 		</CreateModal>

@@ -1,26 +1,59 @@
 import { useSearchParams } from "react-router";
 import { useEffect, useRef } from "react";
-import { useCategories } from "@/hooks";
-import { ItemMenu } from "@/shared";
+import { useCategories, useEvents, useToast } from "@/hooks";
+import { Icon, ItemMenu } from "@/shared";
+import { getContrastTextColor } from "@/utils/color";
 import styles from "./CategoryCard.module.css";
 
 type CategoryCardProps = {
 	id: string;
 	name: string;
 	color: string;
+	eventCount: number;
 	isMenuOpen: boolean;
 	toggleMenu: () => void;
 	closeMenu: () => void;
 	showModal: () => void;
 };
 
-export function CategoryCard({ id, name, color, isMenuOpen, toggleMenu, closeMenu, showModal }: CategoryCardProps) {
-	const { deleteCategory } = useCategories();
+export function CategoryCard({
+	id,
+	name,
+	color,
+	eventCount,
+	isMenuOpen,
+	toggleMenu,
+	closeMenu,
+	showModal,
+}: CategoryCardProps) {
+	const { deleteCategory, restoreCategory } = useCategories();
+	const { events, updateEvent } = useEvents();
+	const { showToast } = useToast();
 	const [, setSearchParams] = useSearchParams();
 	const menuRef = useRef<HTMLUListElement | null>(null);
 
 	const handleDelete = () => {
+		closeMenu();
+
+		const linkedEvents = events.filter((event) => event.categoryId === id);
 		deleteCategory(id);
+
+		showToast(`Categoria "${name}" removida.`, {
+			actionLabel: "Desfazer",
+
+			onAction: () => {
+				restoreCategory({ id, name, color });
+
+				linkedEvents.forEach((event) => {
+					updateEvent(event.id, {
+						name: event.name,
+						expirationDate: event.expirationDate,
+						description: event.description,
+						categoryId: id,
+					});
+				});
+			},
+		});
 	};
 
 	const handleEdit = () => {
@@ -37,39 +70,52 @@ export function CategoryCard({ id, name, color, isMenuOpen, toggleMenu, closeMen
 		}
 
 		document.addEventListener("click", handleClickOutside);
-
 		return () => {
 			document.removeEventListener("click", handleClickOutside);
 		};
 	}, [isMenuOpen, closeMenu]);
 
+	const countLabel =
+		eventCount === 0
+			? "Nenhum evento vinculado"
+			: eventCount === 1
+			? "1 evento vinculado"
+			: `${eventCount} eventos vinculados`;
+
 	return (
-		<div className={styles.card}>
+		<article className={styles.card}>
 			<div className={styles.wrapper}>
-				<h3 className={styles.name}>{name}</h3>
+				<div className={styles.title_group}>
+					<span className={styles.badge_preview} style={{ backgroundColor: color, color: getContrastTextColor(color) }}>
+						{name}
+					</span>
+					<span className={styles.count}>{countLabel}</span>
+				</div>
+
 				<button
-					className={styles.button_menu}
+					className={`${styles.button_menu} ${isMenuOpen ? styles.active : ""}`.trim()}
 					onClick={(e) => {
 						e.stopPropagation();
 						toggleMenu();
 					}}
 					type="button"
-					title="Menu"
+					aria-label={`Opções para ${name}`}
+					aria-expanded={isMenuOpen}
+					aria-haspopup="menu"
+					title="Opções"
 				>
-					<svg width={35} className={styles.icon_menu} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-						<path
-							fill="currentColor"
-							d="M96 320C96 289.1 121.1 264 152 264C182.9 264 208 289.1 208 320C208 350.9 182.9 376 152 376C121.1 376 96 350.9 96 320zM264 320C264 289.1 289.1 264 320 264C350.9 264 376 289.1 376 320C376 350.9 350.9 376 320 376C289.1 376 264 350.9 264 320zM488 264C518.9 264 544 289.1 544 320C544 350.9 518.9 376 488 376C457.1 376 432 350.9 432 320C432 289.1 457.1 264 488 264z"
-						/>
-					</svg>
+					<Icon variant="more" width={18} height={18} />
 				</button>
 				{isMenuOpen && <ItemMenu ref={menuRef} onEdit={handleEdit} onDelete={handleDelete} />}
 			</div>
 
-			<div className={styles.wrapper}>
-				<span>Cor:</span>
-				<div className={styles.box_color} style={{ backgroundColor: color }}></div>
+			<div className={styles.color_footer}>
+				<span className={styles.color_label}>Cor</span>
+				<div className={styles.color_info}>
+					<span className={styles.box_color} style={{ backgroundColor: color }} aria-hidden="true" />
+					<code className={styles.hex_code}>{color.toUpperCase()}</code>
+				</div>
 			</div>
-		</div>
+		</article>
 	);
 }
