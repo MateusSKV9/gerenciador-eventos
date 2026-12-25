@@ -1,12 +1,63 @@
 :root {
-	--primary: #202124;
-	--secondary: #f7f7f7;
-	--black: #202124;
-	--white: #fff;
-	--highlight: #00f6ff;
+	--primary: #181a1f;
+	--secondary: #ffffff;
+	--black: #181a1f;
+	--white: #ffffff;
+	--highlight: #38bdf8;
+
+	--bg-page: #f3f5f8;
+	--bg-surface: #ffffff;
+	--bg-surface-muted: #f8fafc;
+	--bg-control: #f1f5f9;
+	--text-primary: #181a1f;
+	--text-secondary: #64748b;
+	--border-color: rgba(15, 23, 42, 0.1);
+	--border-strong: rgba(15, 23, 42, 0.18);
+
+	--accent: #2563eb;
+	--accent-hover: #1d4ed8;
+	--accent-soft: rgba(37, 99, 235, 0.1);
+
+	--success: #10b981;
+	--warning: #f59e0b;
+	--danger: #ef4444;
+	--danger-soft: rgba(239, 68, 68, 0.12);
+
+	--toast-bg: #1e293b;
+	--toast-text: #f8fafc;
 
 	--inter: "Inter", Arial, Helvetica, sans-serif;
-	--box-shadow: rgba(0, 0, 0, 0.25);
+	--box-shadow: rgba(15, 23, 42, 0.12);
+	--card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+	--card-shadow-hover: 0 6px 20px rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="dark"] {
+	--primary: #111318;
+	--secondary: #1b1f27;
+	--black: #f1f5f9;
+	--white: #1b1f27;
+	--highlight: #38bdf8;
+
+	--bg-page: #0f1116;
+	--bg-surface: #181b22;
+	--bg-surface-muted: #20242d;
+	--bg-control: #242934;
+	--text-primary: #f1f5f9;
+	--text-secondary: #94a3b8;
+	--border-color: rgba(255, 255, 255, 0.1);
+	--border-strong: rgba(255, 255, 255, 0.2);
+
+	--accent: #3b82f6;
+	--accent-hover: #60a5fa;
+	--accent-soft: rgba(59, 130, 246, 0.16);
+
+	--toast-bg: #0f172a;
+	--toast-text: #f8fafc;
+
+	--box-shadow: rgba(0, 0, 0, 0.4);
+	--card-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+	--card-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 
 * {
@@ -23,20 +74,24 @@ html {
 
 body {
 	width: 100%;
-	max-width: 1320px;
 	min-height: 100vh;
 	font-family: var(--inter);
+	background-color: var(--bg-page);
+	color: var(--text-primary);
+	transition: background-color 0.2s ease, color 0.2s ease;
 
 	display: flex;
+	justify-content: center;
 }
 
 #root {
 	width: 100%;
+	max-width: 1320px;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 50px;
-	padding: 0px 16px;
+	gap: 36px;
+	padding: 0 16px;
 }
 
 #root > * {
@@ -56,4 +111,28 @@ a {
 
 ul {
 	list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+	font-family: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
 }
