@@ -25,7 +25,7 @@ describe("CategoryProvider / useCategories", () => {
 
 		expect(category).toBeDefined();
 		expect(category?.name).toBe("Trabalho");
-		expect(category?.color).toBe("#2432ff");
+		expect(category?.color).toBe("#3b82f6");
 	});
 
 	it("deve criar uma nova categoria", () => {

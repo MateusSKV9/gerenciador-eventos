@@ -27,7 +27,7 @@ O objetivo foi construir uma solução prática para organização de compromiss
 
   - Visualização em **cards**
   - Visualização em **lista**
-  - Pesistência de exibição via LocalStorage
+  - Persistência de exibição via LocalStorage
 
 - **Edição de eventos:** eventos cadastrados podem ser editados por meio de modal.
 
@@ -52,7 +52,7 @@ O objetivo foi construir uma solução prática para organização de compromiss
 
   - Dias restantes até o evento
   - Dias decorridos desde a criação
-  - Barra de regresso por evento
+  - Barra de progresso por evento
 
 - **Ordenação de eventos:**
   - Sem ordenação
@@ -194,7 +194,8 @@ src
  ┃ ┣ Categories
  ┃ ┗ Events
  ┣ utils
- ┃ ┗ date.js
+ ┃ ┣ color.ts
+ ┃ ┗ date.ts
 ```
 
 ## 🚀 Tecnologias Utilizadas

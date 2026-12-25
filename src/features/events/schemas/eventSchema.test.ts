@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { EventSchema, EventDataSchema } from "./eventSchema";
+import { EventSchema, EventDataSchema, createEventFormSchema } from "./eventSchema";
+import { getTodayLocalDateString } from "@/utils/date";
 
 describe("Schemas - EventSchema", () => {
 	it("deve validar com sucesso um evento completo", () => {
@@ -39,5 +40,25 @@ describe("Schemas - EventSchema", () => {
 
 		const result = EventSchema.safeParse(pastEvent);
 		expect(result.success).toBe(false);
+	});
+
+	it("deve aceitar a data de hoje ao criar evento", () => {
+		const todayEvent = {
+			name: "Evento Hoje",
+			expirationDate: getTodayLocalDateString(),
+		};
+
+		expect(EventDataSchema.safeParse(todayEvent).success).toBe(true);
+	});
+
+	it("deve permitir manter a data original ao editar um evento expirado", () => {
+		const formSchema = createEventFormSchema("2020-01-02");
+		const result = formSchema.safeParse({
+			name: "Evento Expirado Editado",
+			expirationDate: "2020-01-02",
+			description: "Nova descrição",
+		});
+
+		expect(result.success).toBe(true);
 	});
 });

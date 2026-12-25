@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getDaysRemaining, getRemainingProgressPercentage } from "./date";
+import { getDaysRemaining, getDurationText, getRemainingProgressPercentage } from "./date";
 
 describe("Utils - date.ts", () => {
 	const MOCK_TODAY = "2026-08-07";
@@ -70,11 +70,25 @@ describe("Utils - date.ts", () => {
 			expect(getRemainingProgressPercentage(creationDate, expirationDate, current)).toBe(0);
 		});
 
-		it("deve retornar 100 se totalDays for menor ou igual a 0", () => {
+		it("deve retornar 0 se totalDays for menor ou igual a 0", () => {
 			const creationDate = "2026-08-10";
 			const expirationDate = "2026-08-10";
 
 			expect(getRemainingProgressPercentage(creationDate, expirationDate, MOCK_TODAY)).toBe(0);
+		});
+	});
+
+	describe("getDurationText", () => {
+		it("deve exibir textos amigáveis para hoje, amanhã e ontem", () => {
+			expect(getDurationText("2026-08-07", 0, "days", MOCK_TODAY)).toBe("Hoje!");
+			expect(getDurationText("2026-08-08", 1, "days", MOCK_TODAY)).toBe("Amanhã");
+			expect(getDurationText("2026-08-06", -1, "days", MOCK_TODAY)).toBe("Ontem");
+		});
+
+		it("deve formatar corretamente em semanas e meses", () => {
+			expect(getDurationText("2026-08-23", 16, "week", MOCK_TODAY)).toBe("2 Sem., 2 dias");
+			expect(getDurationText("2026-10-10", 64, "month", MOCK_TODAY)).toBe("2 Meses, 3 dias");
+			expect(getDurationText("2026-08-02", -5, "days", MOCK_TODAY)).toBe("Há 5 dias");
 		});
 	});
 });
