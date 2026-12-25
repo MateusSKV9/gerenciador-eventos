@@ -1,5 +1,5 @@
+import { useEvents } from "@/features/events";
 import { EventForm } from "@/features/events/components/EventForm/EventForm";
-import { useEvents } from "@/hooks";
 import { CreateModal } from "@/shared";
 import { useCallback } from "react";
 import { useSearchParams } from "react-router";

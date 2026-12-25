@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
-import { CreateEventModal, EventBase } from "@/features/events";
-import { useCategories, useEvents, useModal, useToast } from "@/hooks";
+import { CreateEventModal, EventBase, useEvents } from "@/features/events";
 import { SORTERS, useSorter, type SortKeyType } from "@/hooks/useSorter";
 import { Button, Icon, SectionHeader } from "@/shared";
 import { getDaysRemaining, getRemainingProgressPercentage } from "@/utils/date";
+import { useCategories } from "@/features/categories";
+import { useModal, useToast } from "@/hooks";
 import styles from "./Events.module.css";
 
 type DisplayType = "card" | "list";
@@ -204,6 +205,7 @@ export function Events() {
 						type="file"
 						accept="application/json,.json"
 						className="sr-only"
+						aria-label="Selecionar arquivo de backup em JSON"
 						onChange={handleImportBackup}
 					/>
 				</div>

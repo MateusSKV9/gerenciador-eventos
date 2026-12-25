@@ -2,8 +2,10 @@ import { useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createEventFormSchema, type EventData, type EventType } from "@/features/events/schemas/eventSchema";
-import { useCategories, useEvents, useToast } from "@/hooks";
 import { Form, Input, Select, SubmitButton } from "@/shared";
+import { useCategories } from "@/features/categories";
+import { useEvents } from "@/features/events/hooks/useEvents";
+import { useToast } from "@/hooks";
 import styles from "./EventForm.module.css";
 
 type EventFormProps = {

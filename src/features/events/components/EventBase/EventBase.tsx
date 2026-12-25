@@ -2,9 +2,10 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useSearchParams } from "react-router";
 import { EventCard } from "@/features/events/components/EventCard/EventCard";
 import { EventRow } from "@/features/events/components/EventRow/EventRow";
-import type { EventType } from "@/features/events/schemas/eventSchema";
-import { useEvents, useToast } from "@/hooks";
+import { useToast } from "@/hooks";
 import { formatDisplayDate, getDurationText, type DurationViewType } from "@/utils/date";
+import { useEvents } from "@/features/events";
+import type { EventType } from "@/features/events/schemas/eventSchema";
 
 type EventBaseProps = {
 	view: "card" | "list";

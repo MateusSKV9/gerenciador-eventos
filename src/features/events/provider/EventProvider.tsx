@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { EventContext } from "@/hooks/useEvents";
+import { EventContext } from "@/features/events/hooks/useEvents";
 import type { EventData, EventType } from "@/features/events/schemas/eventSchema";
 import { getTodayLocalDateString } from "@/utils/date";
 
@@ -66,19 +66,14 @@ export function EventProvider({ children }: EventProviderProps) {
 		[]
 	);
 
-	const deleteEvent = useCallback(
-		(id: string) => setEvents((prev) => prev.filter((event) => event.id !== id)),
-		[]
-	);
+	const deleteEvent = useCallback((id: string) => setEvents((prev) => prev.filter((event) => event.id !== id)), []);
 
 	const restoreEvent = useCallback((event: EventType) => {
 		setEvents((prev) => (prev.some((item) => item.id === event.id) ? prev : [...prev, event]));
 	}, []);
 
 	const clearCategoryFromEvents = useCallback((categoryId: string) => {
-		setEvents((prev) =>
-			prev.map((event) => (event.categoryId === categoryId ? { ...event, categoryId: "" } : event))
-		);
+		setEvents((prev) => prev.map((event) => (event.categoryId === categoryId ? { ...event, categoryId: "" } : event)));
 	}, []);
 
 	const replaceEvents = useCallback((nextEvents: EventType[]) => {

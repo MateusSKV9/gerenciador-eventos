@@ -1,4 +1,3 @@
-export { CategoryProvider } from "./CategoryProvider";
-export { EventProvider } from "./EventProvider";
+export { AppProviders } from "./AppProviders";
 export { ThemeProvider } from "./ThemeProvider";
 export { ToastProvider } from "./ToastProvider";
