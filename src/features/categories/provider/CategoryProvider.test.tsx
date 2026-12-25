@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { useCategories } from "@/hooks/useCategories"; // Ajuste a importação para o seu hook
+import { useCategories } from "@/features/categories/hooks/useCategories";
 import { CategoryProvider } from "./CategoryProvider";
 
 // Wrapper para disponibilizar o contexto de categorias durante a execução do renderHook

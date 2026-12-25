@@ -1,13 +1,14 @@
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, Input, SubmitButton } from "@/shared";
-import { useCategories, useToast } from "@/hooks";
 import {
 	CategoryDataSchema,
 	type CategoryData,
 	type CategoryType,
 } from "@/features/categories/schemas/category-schema";
 import { getContrastTextColor, PRESET_CATEGORY_COLORS } from "@/utils/color";
+import { useCategories } from "@/features/categories/hooks/useCategories";
+import { useToast } from "@/hooks";
 import styles from "./CategoryForm.module.css";
 
 type CategoryFormProps = {

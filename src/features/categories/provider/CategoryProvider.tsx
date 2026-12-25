@@ -1,7 +1,7 @@
 import { useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { CategoryData, CategoryType } from "@/features/categories/schemas/category-schema";
-import { CategoryContext } from "@/hooks/useCategories";
-import { EventContext } from "@/hooks/useEvents";
+import { CategoryContext } from "@/features/categories/hooks/useCategories";
+import { EventContext } from "@/features/events/hooks/useEvents";
 
 const initialCategories: CategoryType[] = [
 	{ id: "1", name: "Importante", color: "#ef4444" },
@@ -28,10 +28,7 @@ export function CategoryProvider({ children }: CategoryProviderProps) {
 	const [categories, setCategories] = useState<CategoryType[]>(loadStoredCategories);
 	const eventContext = useContext(EventContext);
 
-	const getCategory = useCallback(
-		(id: string) => categories.find((category) => category.id === id),
-		[categories]
-	);
+	const getCategory = useCallback((id: string) => categories.find((category) => category.id === id), [categories]);
 
 	const createCategory = useCallback((category: CategoryType) => {
 		setCategories((prev) => [...prev, category]);

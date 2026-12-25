@@ -1,8 +1,8 @@
 import { useCallback } from "react";
-import { CategoryForm } from "@/features/categories/components/CategoryForm/CategoryForm";
-import { useCategories } from "@/hooks";
-import { CreateModal } from "@/shared";
 import { useSearchParams } from "react-router";
+import { CategoryForm } from "@/features/categories/components/CategoryForm/CategoryForm";
+import { CreateModal } from "@/shared";
+import { useCategories } from "@/features/categories";
 
 type CreateCategoryModalProps = {
 	closeModal: () => void;

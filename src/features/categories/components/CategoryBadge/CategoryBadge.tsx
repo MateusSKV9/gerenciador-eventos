@@ -1,5 +1,5 @@
-import { useCategories } from "@/hooks";
 import { getContrastTextColor } from "@/utils/color";
+import { useCategories } from "@/features/categories";
 import styles from "./CategoryBadge.module.css";
 
 type CategoryBadgeProps = {

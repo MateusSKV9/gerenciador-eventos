@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
-import { CategoryCard, CreateCategoryModal } from "@/features/categories";
-import { useCategories, useEvents, useModal } from "@/hooks";
+import { CategoryCard, CreateCategoryModal, useCategories } from "@/features/categories";
 import { Button, Icon, SectionHeader } from "@/shared";
+import { useEvents } from "@/features/events";
+import { useModal } from "@/hooks";
 import styles from "./Categories.module.css";
 
 export default function Categories() {

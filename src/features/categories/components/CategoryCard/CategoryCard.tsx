@@ -1,8 +1,10 @@
 import { useSearchParams } from "react-router";
 import { useEffect, useRef } from "react";
-import { useCategories, useEvents, useToast } from "@/hooks";
 import { Icon, ItemMenu } from "@/shared";
 import { getContrastTextColor } from "@/utils/color";
+import { useEvents } from "@/features/events";
+import { useToast } from "@/hooks";
+import { useCategories } from "@/features/categories";
 import styles from "./CategoryCard.module.css";
 
 type CategoryCardProps = {
