@@ -1,10 +1,8 @@
 .event {
 	padding: 20px;
-	gap: 30px;
-
-
+	gap: 16px;
 }
 
 .body {
-	border-top: 1px solid rgba(0, 0, 0, 0.25);
+	border-top: 1px solid var(--border-color);
 }

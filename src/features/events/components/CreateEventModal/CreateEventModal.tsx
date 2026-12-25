@@ -1,7 +1,7 @@
 import { EventForm } from "@/features/events/components/EventForm/EventForm";
 import { useEvents } from "@/hooks";
 import { CreateModal } from "@/shared";
-import { useEffect } from "react";
+import { useCallback } from "react";
 import { useSearchParams } from "react-router";
 
 type CreateEventModalProps = {
@@ -14,25 +14,18 @@ export default function CreateEventModal({ close }: CreateEventModalProps) {
 	const id = searchParams.get("event");
 	const eventData = id ? getEvent(id) : undefined;
 
-	useEffect(() => {
-		document.body.style.overflow = "hidden";
-		return () => {
-			document.body.style.overflow = "auto";
-		};
-	}, []);
-
-	const handleClose = () => {
+	const handleClose = useCallback(() => {
 		close();
-		setSearchParams({});
-	};
+		if (id) setSearchParams({});
+	}, [close, id, setSearchParams]);
 
 	return (
-		<CreateModal close={close}>
+		<CreateModal title={eventData ? "Editando Evento" : "Novo Evento"} close={handleClose}>
 			<EventForm
 				key={id || "new"}
 				eventData={eventData}
 				close={handleClose}
-				textSubmitButton={`${id ? "Salvar" : "Criar"}`}
+				textSubmitButton={eventData ? "Salvar alterações" : "Criar evento"}
 			/>
 		</CreateModal>
 	);

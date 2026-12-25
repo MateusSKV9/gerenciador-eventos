@@ -1,84 +1,75 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { format, parseISO } from "date-fns";
 import { useSearchParams } from "react-router";
 import { EventCard } from "@/features/events/components/EventCard/EventCard";
 import { EventRow } from "@/features/events/components/EventRow/EventRow";
-import { useEvents } from "@/hooks";
+import type { EventType } from "@/features/events/schemas/eventSchema";
+import { useEvents, useToast } from "@/hooks";
+import { formatDisplayDate, getDurationText, type DurationViewType } from "@/utils/date";
 
 type EventBaseProps = {
-	view: string;
-	id: string;
-	name: string;
-	categoryId?: string;
-	description?: string;
-	expirationDate: string;
+	view: "card" | "list";
+	event: EventType;
 	daysRemaining: number;
-	daysElapsed: number;
+	remainingPercentage: number;
 	isMenuOpen: boolean;
 	toggleMenu: () => void;
 	closeMenu: () => void;
 	showModal: () => void;
 };
 
+const STORAGE_KEY_PREFIX = "eventDurationView:";
+
+function getInitialDurationView(id: string): DurationViewType {
+	try {
+		const saved = localStorage.getItem(`${STORAGE_KEY_PREFIX}${id}`);
+		if (saved === "days" || saved === "week" || saved === "month") return saved;
+	} catch {
+		// ignore storage errors
+	}
+	return "days";
+}
+
 export function EventBase({
 	view,
-	id,
-	name,
-	categoryId,
-	description,
-	expirationDate,
+	event,
 	daysRemaining,
-	daysElapsed,
+	remainingPercentage,
 	isMenuOpen,
 	toggleMenu,
 	closeMenu,
 	showModal,
 }: EventBaseProps) {
-	const { deleteEvent } = useEvents();
+	const { deleteEvent, restoreEvent } = useEvents();
+	const { showToast } = useToast();
 	const menuRef = useRef<HTMLUListElement | null>(null);
-	const [viewType, setViewType] = useState("days");
+	const [viewType, setViewType] = useState<DurationViewType>(() => getInitialDurationView(event.id));
 	const [, setSearchParams] = useSearchParams();
 
 	const handleEdit = () => {
 		closeMenu();
-		setSearchParams({ event: id });
+		setSearchParams({ event: event.id });
 		showModal();
 	};
 
-	const getDurationText = () => {
-		if (viewType === "week") {
-			const weeks = Math.floor(Math.abs(daysRemaining) / 7);
-			const remainingDays = Math.abs(daysRemaining) % 7;
-
-			const isNotOne = Math.abs(remainingDays) !== 1;
-			const isNegative = daysRemaining < 0;
-
-			return `${isNegative ? "Há" : ""} ${weeks} Sem., ${remainingDays} ${isNotOne ? "dias" : "dia"}`;
-		}
-
-		if (viewType === "month") {
-			const months = Math.floor(Math.abs(daysRemaining) / 30);
-			const remainingDays = Math.abs(daysRemaining) % 30;
-
-			const isNotOne = Math.abs(remainingDays) !== 1;
-			const isNegative = daysRemaining < 0;
-
-			return `${isNegative ? "Há" : ""} ${months} ${months !== 1 ? "Meses" : "Mês"}, ${remainingDays} ${
-				isNotOne ? "dias" : "dia"
-			}`;
-		}
-
-		const isNotOne = Math.abs(daysRemaining) !== 1;
-		const isNegative = daysRemaining < 0;
-
-		return `${isNegative ? "Há" : ""} ${Math.abs(daysRemaining)} ${isNotOne ? "dias" : "dia"}`;
-	};
-
 	const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
-		setViewType(e.target.value);
+		const nextView = e.target.value as DurationViewType;
+		setViewType(nextView);
+		try {
+			localStorage.setItem(`${STORAGE_KEY_PREFIX}${event.id}`, nextView);
+		} catch {
+			// ignore storage errors
+		}
 	};
 
-	const handleDelete = () => deleteEvent(id);
+	const handleDelete = () => {
+		closeMenu();
+		const snapshot = { ...event };
+		deleteEvent(event.id);
+		showToast(`Evento "${event.name}" removido.`, {
+			actionLabel: "Desfazer",
+			onAction: () => restoreEvent(snapshot),
+		});
+	};
 
 	useEffect(() => {
 		function handleClickOutside(e: MouseEvent) {
@@ -88,22 +79,21 @@ export function EventBase({
 		}
 
 		document.addEventListener("click", handleClickOutside);
-
 		return () => {
 			document.removeEventListener("click", handleClickOutside);
 		};
 	}, [isMenuOpen, closeMenu]);
 
-	const displayDate = (date: string) => (date ? format(parseISO(date), "dd/MM/yyyy") : "--/--/----");
+	const durationText = getDurationText(event.expirationDate, daysRemaining, viewType);
+	const formattedDate = formatDisplayDate(event.expirationDate);
 
 	const commonProps = {
-		id,
-		name,
-		categoryId,
-		description,
-		expirationDate,
+		id: event.id,
+		name: event.name,
+		categoryId: event.categoryId,
+		description: event.description,
 		daysRemaining,
-		daysElapsed,
+		remainingPercentage,
 		isMenuOpen,
 		toggleMenu,
 		ref: menuRef,
@@ -111,8 +101,8 @@ export function EventBase({
 		handleEdit,
 		handleDelete,
 		viewType,
-		getDurationText,
-		displayDate,
+		durationText,
+		formattedDate,
 	};
 
 	return view === "card" ? <EventCard {...commonProps} /> : <EventRow {...commonProps} />;

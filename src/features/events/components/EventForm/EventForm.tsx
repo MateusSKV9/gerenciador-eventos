@@ -1,7 +1,8 @@
-import { useForm } from "react-hook-form";
+import { useMemo } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EventDataSchema, type EventData, type EventType } from "@/features/events/schemas/eventSchema";
-import { useEvents, useCategories } from "@/hooks";
+import { createEventFormSchema, type EventData, type EventType } from "@/features/events/schemas/eventSchema";
+import { useCategories, useEvents, useToast } from "@/hooks";
 import { Form, Input, Select, SubmitButton } from "@/shared";
 import styles from "./EventForm.module.css";
 
@@ -14,20 +15,31 @@ type EventFormProps = {
 export function EventForm({ close, eventData, textSubmitButton }: EventFormProps) {
 	const { createEvent, updateEvent } = useEvents();
 	const { categories } = useCategories();
+	const { showToast } = useToast();
+
+	const schema = useMemo(() => createEventFormSchema(eventData?.expirationDate), [eventData?.expirationDate]);
 
 	const {
 		register,
+		control,
 		formState: { errors },
 		handleSubmit,
-	} = useForm<EventData>({ resolver: zodResolver(EventDataSchema), defaultValues: eventData || {} });
+	} = useForm<EventData>({
+		resolver: zodResolver(schema),
+		defaultValues: eventData || { name: "", expirationDate: "", categoryId: "", description: "" },
+	});
+
+	const descriptionValue = useWatch({ control, name: "description" }) || "";
 
 	const handleOnSubmit = (data: EventData) => {
-		try {
-			eventData?.id ? updateEvent(eventData.id, { ...data }) : createEvent({ ...data });
-			close();
-		} catch (error) {
-			console.error(error);
+		if (eventData?.id) {
+			updateEvent(eventData.id, { ...data });
+			showToast(`Evento "${data.name}" atualizado.`);
+		} else {
+			createEvent({ ...data });
+			showToast(`Evento "${data.name}" criado.`);
 		}
+		close();
 	};
 
 	return (
@@ -44,7 +56,7 @@ export function EventForm({ close, eventData, textSubmitButton }: EventFormProps
 			<div className={styles.wrapper}>
 				<Input
 					id="expirationDate"
-					label="Data da evento"
+					label="Data do evento"
 					type="date"
 					error={errors.expirationDate?.message}
 					{...register("expirationDate")}
@@ -53,20 +65,24 @@ export function EventForm({ close, eventData, textSubmitButton }: EventFormProps
 			</div>
 
 			<div className={styles.textarea_group}>
-				<label className={styles.label} htmlFor="description">
-					Descrição
-				</label>
+				<div className={styles.textarea_header}>
+					<label className={styles.label} htmlFor="description">
+						Descrição
+					</label>
+					<span className={styles.char_count}>{descriptionValue.length}/150</span>
+				</div>
 				<div className={styles.container_textarea}>
 					<textarea
 						id="description"
-						className={styles.textarea}
+						maxLength={150}
+						className={`${styles.textarea} ${errors.description ? styles.textarea_error : ""}`.trim()}
 						placeholder="Digite alguma anotação ou observação (opcional)"
+						aria-invalid={Boolean(errors.description)}
 						{...register("description")}
-					></textarea>
+					/>
 					{errors.description && (
-						<span>
-							<span className={styles.error}>*</span>
-							{errors.description?.message}
+						<span className={styles.error_text} role="alert">
+							{errors.description.message}
 						</span>
 					)}
 				</div>

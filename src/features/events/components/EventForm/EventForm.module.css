@@ -1,48 +1,72 @@
 .wrapper {
-	display: flex;
-	align-items: center;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	align-items: start;
 	gap: 16px;
-}
-
-.wrapper_col {
-	display: flex;
-	align-items: center;
-	gap: 16px;
-}
-
-.label {
-	font-weight: 500;
 }
 
 .textarea_group {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	gap: 6px;
+}
+
+.textarea_header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.label {
+	font-weight: 600;
+	font-size: 0.9rem;
+	color: var(--text-primary);
+}
+
+.char_count {
+	font-size: 0.8rem;
+	color: var(--text-secondary);
 }
 
 .textarea {
-	height: 80px;
-	resize: none;
-	padding: 8px;
-	border-radius: 4px;
-	background-color: var(--white);
-	border: 1px solid var(--box-shadow);
+	height: 88px;
+	resize: vertical;
+	padding: 10px 12px;
+	border-radius: 8px;
+	background-color: var(--bg-surface-muted);
+	color: var(--text-primary);
+	border: 1px solid var(--border-strong);
+	font-size: 0.95rem;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+
+	&:focus {
+		border-color: var(--accent);
+		background-color: var(--bg-surface);
+	}
 }
 
-.wrapper > * {
-	width: 50%;
+.textarea_error {
+	border-color: var(--danger);
 }
 
-.error {
-	color: red;
+.error_text {
+	color: var(--danger);
+	font-size: 0.84rem;
+	font-weight: 500;
 }
 
 .container_textarea {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	gap: 6px;
 
 	& > * {
 		width: 100%;
+	}
+}
+
+@media (max-width: 520px) {
+	.wrapper {
+		grid-template-columns: 1fr;
 	}
 }
